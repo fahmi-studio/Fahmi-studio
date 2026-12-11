@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#2563eb">
+<title>fAHMI Studio AI</title>
+<style>
+:root{--blue:#2563eb;--blue2:#1d4ed8;--ink:#172554;--muted:#64748b;--line:#e5eaf3;--bg:#f6f8fc}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#172033;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+button,input,textarea,select{font:inherit}.app{max-width:1100px;margin:auto;min-height:100vh}
+header{background:#fff;border-bottom:1px solid var(--line);padding:15px 18px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:5}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;color:var(--ink);font-size:18px}.logo{width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,#2563eb,#60a5fa);display:grid;place-items:center;color:#fff;font-size:20px}
+.credit{background:#eff6ff;color:#1d4ed8;border-radius:30px;padding:8px 12px;font-size:12px;font-weight:700}
+main{padding:22px 16px 90px}.hero{background:linear-gradient(125deg,#153e9c,#2563eb 65%,#60a5fa);border-radius:22px;padding:25px;color:white;overflow:hidden;position:relative}
+.hero:after{content:"✦";position:absolute;right:22px;top:5px;font-size:100px;color:#ffffff22}.eyebrow{font-size:12px;letter-spacing:1.5px;text-transform:uppercase;opacity:.8}.hero h1{font-size:30px;line-height:1.15;margin:10px 0}.hero p{font-size:14px;line-height:1.6;max-width:470px;color:#e4edff;margin:0 0 18px}.hero button{background:white;color:#1d4ed8;border:0;border-radius:12px;padding:11px 15px;font-weight:750}
+.section-head{display:flex;align-items:center;justify-content:space-between;margin:25px 2px 13px}.section-head h2{font-size:17px;margin:0;color:var(--ink)}.section-head small{color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.tool{background:#fff;border:1px solid var(--line);border-radius:16px;padding:15px;text-align:left;cursor:pointer;min-height:118px;transition:.15s}.tool:active{transform:scale(.98)}.tool .ico{width:38px;height:38px;border-radius:12px;background:#eff6ff;color:var(--blue);display:grid;place-items:center;font-size:20px;margin-bottom:10px}.tool strong{display:block;font-size:14px;color:var(--ink)}.tool span{display:block;color:var(--muted);font-size:11px;margin-top:5px;line-height:1.4}
+.panel{margin-top:22px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:17px}.panel h2{font-size:17px;margin:0 0 6px;color:var(--ink)}.panel p{font-size:12px;color:var(--muted);line-height:1.5;margin:0 0 14px}
+label{display:block;font-size:12px;font-weight:700;color:#334155;margin:12px 0 6px}textarea,input,select{width:100%;border:1px solid #dbe3ef;border-radius:11px;padding:12px;background:#fff;color:#172033;outline:none}textarea:focus,input:focus,select:focus{border-color:var(--blue)}textarea{min-height:100px;resize:vertical}
+.primary{width:100%;border:0;background:var(--blue);color:white;border-radius:11px;padding:12px;font-weight:750;margin-top:12px;cursor:pointer}.secondary{border:1px solid #cbd5e1;background:white;color:#1e40af;border-radius:10px;padding:9px 12px;font-weight:650;cursor:pointer}
+.output{background:#f8faff;border:1px dashed #b9c9e8;border-radius:12px;padding:12px;min-height:60px;white-space:pre-wrap;font-size:13px;line-height:1.6;margin-top:12px;color:#263b60}
+.notice{background:#fff7ed;border:1px solid #fed7aa;color:#9a3412;padding:12px;border-radius:12px;font-size:12px;line-height:1.5;margin-top:16px}
+.status{display:inline-flex;align-items:center;gap:6px;font-size:11px;color:#64748b;background:#f1f5f9;padding:5px 8px;border-radius:20px}
+footer{padding:20px;text-align:center;color:#94a3b8;font-size:11px}
+@media(min-width:650px){main{padding:30px}.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.hero{padding:36px}.hero h1{font-size:38px}}
+</style>
+</head>
+<body>
+<div class="app">
+<header>
+  <div class="brand"><div class="logo">✦</div><span>fAHMI Studio</span></div>
+  <div class="credit">DEMO • 100 kredit</div>
+</header>
+<main>
+  <section class="hero">
+    <div class="eyebrow">Your creative AI workspace</div>
+    <h1>Wujudkan ide,<br>mulai dari sini.</h1>
+    <p>Satu ruang untuk membuat prompt, merancang konten, dan mengembangkan kreativitas dengan bantuan AI.</p>
+    <button onclick="document.getElementById('prompt').scrollIntoView({behavior:'smooth'})">Mulai membuat prompt →</button>
+  </section>
+
+  <div class="section-head"><h2>Studio AI</h2><small>10 alat kreatif</small></div>
+  <section class="grid">
+    <button class="tool" onclick="goPrompt('Chat AI')"><div class="ico">💬</div><strong>AI Chat</strong><span>Asisten ide dan tulisan</span></button>
+    <button class="tool" onclick="goPrompt('Generator Gambar')"><div class="ico">🖼️</div><strong>AI Image</strong><span>Rancang gambar dari teks</span></button>
+    <button class="tool" onclick="goPrompt('Generator Video')"><div class="ico">🎬</div><strong>AI Video</strong><span>Rancang adegan video</span></button>
+    <button class="tool" onclick="goPrompt('Image to Video')"><div class="ico">🎞️</div><strong>Image to Video</strong><span>Konsep gerakan dari gambar</span></button>
+    <button class="tool" onclick="goPrompt('Character Reference')"><div class="ico">👤</div><strong>Character Reference</strong><span>Prompt konsistensi karakter</span></button>
+    <button class="tool" onclick="goPrompt('Lip Sync')"><div class="ico">🎙️</div><strong>Lip Sync</strong><span>Konsep sinkronisasi bibir</span></button>
+    <button class="tool" onclick="goPrompt('AI Music')"><div class="ico">🎵</div><strong>AI Music</strong><span>Ide musik dan suasana</span></button>
+    <button class="tool" onclick="goPrompt('AI Upscale')"><div class="ico">✨</div><strong>AI Upscale</strong><span>Rencana peningkatan kualitas</span></button>
+    <button class="tool" onclick="goPrompt('AI Clipper')"><div class="ico">✂️</div><strong>AI Clipper</strong><span>Ide potongan video pendek</span></button>
+    <button class="tool" onclick="goPrompt('Prompt Generator')"><div class="ico">🪄</div><strong>Prompt Generator</strong><span>Buat prompt lebih terarah</span></button>
+  </section>
+
+  <section class="panel" id="prompt">
+    <h2>Prompt Generator</h2>
+    <p>Buat konsep prompt awal. Versi ini bekerja langsung di browser dan belum memanggil model AI eksternal.</p>
+    <label for="type">Jenis konten</label>
+    <select id="type">
+      <option>Video sinematik</option><option>Gambar realistis</option><option>Video pertarungan fantasi</option><option>Character reference</option><option>Musik latar</option><option>Video pendek media sosial</option>
+    </select>
+    <label for="idea">Ceritakan ide kamu</label>
+    <textarea id="idea" placeholder="Contoh: Dua pendekar bertarung di puncak gunung saat badai..."></textarea>
+    <label for="style">Gaya visual</label>
+    <select id="style"><option>Natural dan realistis</option><option>Cinematic dan dramatis</option><option>Fantasi epik</option><option>Animasi 3D</option><option>Dokumenter realistis</option></select>
+    <button class="primary" onclick="makePrompt()">✨ Buat prompt</button>
+    <div class="output" id="result">Hasil prompt akan muncul di sini.</div>
+    <button class="secondary" style="margin-top:10px" onclick="copyPrompt()">Salin prompt</button>
+  </section>
+
+  <div class="notice"><strong>Catatan versi awal:</strong> Ini adalah prototype frontend. Tombol generator prompt bekerja secara lokal. AI Chat, pembuatan gambar/video, login, database, dan kredit sungguhan belum dihubungkan. Kita akan menambahkannya bertahap dengan backend yang aman.</div>
+</main>
+<footer>© 2026 fAHMI Studio • Creative tools for everyone</footer>
+</div>
+<script>
+let lastPrompt='';
+function goPrompt(name){
+  const s=document.getElementById('type');
+  const map={'Generator Gambar':'Gambar realistis','Generator Video':'Video sinematik','Image to Video':'Video sinematik','Character Reference':'Character reference','Lip Sync':'Video pendek media sosial','AI Music':'Musik latar','AI Upscale':'Gambar realistis','AI Clipper':'Video pendek media sosial','Prompt Generator':'Video sinematik','Chat AI':'Video sinematik'};
+  s.value=map[name]||'Video sinematik';
+  document.getElementById('prompt').scrollIntoView({behavior:'smooth'});
+  document.getElementById('idea').focus();
+}
+function makePrompt(){
+  const idea=document.getElementById('idea').value.trim();
+  const type=document.getElementById('type').value;
+  const style=document.getElementById('style').value;
+  if(!idea){document.getElementById('result').textContent='Silakan tulis ide terlebih dahulu.';return;}
+  lastPrompt=`Buat ${type.toLowerCase()} berdasarkan ide berikut: ${idea}. Gaya: ${style}. Perhatikan komposisi yang kuat, detail lingkungan yang konsisten, pencahayaan alami, gerakan yang masuk akal, tekstur realistis, dan hasil akhir berkualitas tinggi. Hindari perubahan karakter yang tidak disengaja, distorsi, objek tambahan yang tidak diminta, dan detail yang tidak konsisten.`;
+  document.getElementById('result').textContent=lastPrompt;
+}
+async function copyPrompt(){
+  if(!lastPrompt){alert('Buat prompt terlebih dahulu.');return;}
+  try{await navigator.clipboard.writeText(lastPrompt);alert('Prompt berhasil disalin.');}
+  catch(e){alert('Browser tidak mengizinkan salin otomatis. Tekan lama teks hasil lalu pilih Salin.');}
+}
+</script>
+</body>
+</html>
