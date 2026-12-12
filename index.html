@@ -42,7 +42,7 @@ footer{padding:20px;text-align:center;color:#94a3b8;font-size:11px}
 
   <div class="section-head"><h2>Studio AI</h2><small>10 alat kreatif</small></div>
   <section class="grid">
-    <button class="tool" onclick="goPrompt('Chat AI')"><div class="ico">💬</div><strong>AI Chat</strong><span>Asisten ide dan tulisan</span></button>
+    <button class="tool" onclick="goChat()"><div class="ico">💬</div><strong>AI Chat</strong><span>Asisten ide dan tulisan</span></button>
     <button class="tool" onclick="goPrompt('Generator Gambar')"><div class="ico">🖼️</div><strong>AI Image</strong><span>Rancang gambar dari teks</span></button>
     <button class="tool" onclick="goPrompt('Generator Video')"><div class="ico">🎬</div><strong>AI Video</strong><span>Rancang adegan video</span></button>
     <button class="tool" onclick="goPrompt('Image to Video')"><div class="ico">🎞️</div><strong>Image to Video</strong><span>Konsep gerakan dari gambar</span></button>
@@ -95,6 +95,92 @@ async function copyPrompt(){
   if(!lastPrompt){alert('Buat prompt terlebih dahulu.');return;}
   try{await navigator.clipboard.writeText(lastPrompt);alert('Prompt berhasil disalin.');}
   catch(e){alert('Browser tidak mengizinkan salin otomatis. Tekan lama teks hasil lalu pilih Salin.');}
+
+let chatMessages = [];
+
+function goChat() {
+  let panel = document.getElementById('chatPanel');
+
+  if (!panel) {
+    panel = document.createElement('section');
+    panel.className = 'panel';
+    panel.id = 'chatPanel';
+
+    panel.innerHTML = `
+      <h2>FAHMI AI Chat</h2>
+      <p>Asisten AI pribadi kamu. Tanyakan apa saja!</p>
+      <div id="chatLog" style="min-height:100px;padding:10px;background:#f5f7ff;border-radius:12px;margin-bottom:12px">
+        <p>Halo! Saya FAHMI AI. Ada yang bisa saya bantu?</p>
+      </div>
+      <textarea id="chatInput" placeholder="Tulis pesan kamu..." rows="3"></textarea>
+      <button class="primary" id="chatSend">Kirim Pesan</button>
+      <p id="chatStatus"></p>
+    `;
+
+    document.getElementById('prompt').insertAdjacentElement('afterend', panel);
+
+    document.getElementById('chatSend').onclick = sendChat;
+  }
+
+  panel.scrollIntoView({behavior:'smooth'});
+  document.getElementById('chatInput').focus();
+}
+
+function addChatMessage(text, role) {
+  const log = document.getElementById('chatLog');
+  const bubble = document.createElement('div');
+  bubble.style.padding = '10px';
+  bubble.style.margin = '8px 0';
+  bubble.style.borderRadius = '10px';
+  bubble.style.background = role === 'user' ? '#dce9ff' : '#ffffff';
+  bubble.textContent = (role === 'user' ? 'Kamu: ' : 'FAHMI AI: ') + text;
+  log.appendChild(bubble);
+}
+
+async function sendChat() {
+  const input = document.getElementById('chatInput');
+  const button = document.getElementById('chatSend');
+  const status = document.getElementById('chatStatus');
+  const message = input.value.trim();
+
+  if (!message) {
+    status.textContent = 'Tulis pesan terlebih dahulu.';
+    return;
+  }
+
+  chatMessages.push({role:'user', content:message});
+  addChatMessage(message, 'user');
+  input.value = '';
+  button.disabled = true;
+  status.textContent = 'FAHMI AI sedang berpikir...';
+
+  try {
+    const response = await fetch('/api/chat', {
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({messages:chatMessages})
+    });
+
+    const data = await response.json();
+
+    if (!response.ok) {
+      throw new Error(data.error || 'AI gagal menjawab.');
+    }
+
+    const answer = data.result?.response
+      || data.result?.text
+      || (typeof data.result === 'string' ? data.result : JSON.stringify(data.result));
+
+    chatMessages.push({role:'assistant', content:answer});
+    addChatMessage(answer, 'assistant');
+    status.textContent = 'Selesai.';
+  } catch (error) {
+    status.textContent = 'Terjadi kesalahan: ' + error.message;
+  } finally {
+    button.disabled = false;
+  }
+}
+
 }
 </script>
 </body>
